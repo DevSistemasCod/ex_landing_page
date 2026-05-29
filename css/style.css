@@ -1,0 +1,517 @@
+/* :root representa a raiz do documento (a tag <html>).
+   declaramos variáveis globais porque ficam acessíveis em todo o CSS. */
+:root {
+  --cor-fundo: #1e1e1e;
+  --cor-fundo-cartao: #272727;
+  --cor-fundo-rodape: #161616;
+  --cor-texto: #f0f0f0;
+  --cor-texto-suave: #a0a0a0;
+  --cor-destaque: rgb(136, 177, 82);
+  --cor-destaque-escura: rgb(105, 145, 55);
+  --cor-destaque-clara: rgba(136, 177, 82, 0.12); /* mesma cor verde com 12% de opacidade */
+  --largura-maxima: 1280px;
+  --borda-arredondada: 14px;
+  --borda-arredondada-pequena: 8px;
+}
+
+/* 
+  O * seleciona todos os elementos da página.
+   ::before e ::after são elementos invisíveis que o navegador cria automaticamente
+   antes e depois de cada elemento — o reset garante que venham sem margem ou padding. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: "Segoe UI", Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* CABEÇALHO / NAVBAR*/
+header {
+  position: sticky; /* o cabeçalho fica fixo no topo ao rolar a página */
+  top: 0;
+  z-index: 100; /* garante que o header fique na frente de todos os outros elementos */
+  background-color: rgba(30, 30, 30, 0.92); /* fundo levemente transparente (0.92 = 92% opaco) */
+  backdrop-filter: blur(10px); /* aplica desfoque no conteúdo que passa por trás do header */
+  border-bottom: 1px solid rgba(136, 177, 82, 0.15);
+}
+
+.cabecalho-interno {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+  gap: 24px;
+}
+
+.titulo {
+  line-height: 1.1;
+}
+
+.titulo h1 {
+  font-weight: 300;
+  font-size: clamp(1.3rem, 2vw, 1.6rem); /* clamp(mínimo, preferido, máximo): escala o tamanho com a tela */
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.titulo h1 strong {
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+nav ul li a {
+  color: var(--cor-texto);
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 400;
+  padding: 7px 14px;
+  border-radius: var(--borda-arredondada-pequena);
+  transition: background 0.25s, color 0.25s; /* anima fundo e cor em 0.25 segundos ao passar o mouse */
+  letter-spacing: 0.01em;
+}
+
+nav ul li a:hover {
+  background-color: var(--cor-destaque-clara);
+  color: var(--cor-destaque);
+}
+
+#btn-conta {
+  border: 2px solid var(--cor-destaque);
+  border-radius: var(--borda-arredondada);
+  padding: 8px 20px;
+  font-weight: 600;
+  color: var(--cor-destaque) !important; /* !important força essa cor mesmo que outra regra tente sobrescrever */
+  margin-left: 8px;
+}
+
+#btn-conta:hover {
+  background-color: var(--cor-destaque) !important;
+  color: #fff !important;
+}
+
+/* SEÇÃO HERO (destaque principal) */
+.secao-hero {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: clamp(60px, 8vw, 110px) 40px clamp(60px, 8vw, 100px);
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  justify-content: space-between;
+}
+
+.hero-texto {
+  flex: 1 1 420px; /* cresce para preencher espaço disponível, mas começa com 420px de base */
+  min-width: 0; /* evita que o conteúdo interno force o elemento a crescer além do permitido */
+}
+
+.etiqueta-destaque {
+  display: inline-block;
+  background: var(--cor-destaque-clara);
+  border: 1px solid rgba(136, 177, 82, 0.35);
+  color: var(--cor-destaque);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 22px;
+}
+
+.hero-texto h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  line-height: 1.15;
+  font-weight: 800;
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin-bottom: 22px;
+}
+
+.hero-texto h2 span {
+  color: var(--cor-destaque);
+}
+
+.hero-texto p {
+  font-size: 1.3rem;
+  line-height: 1.75;
+  color: var(--cor-texto-suave);
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+/* Formulário */
+.formulario-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 80%;
+}
+
+.formulario-hero input[type="text"],
+.formulario-hero input[type="email"] {
+  padding: 14px 18px;
+  border-radius: var(--borda-arredondada);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--cor-texto);
+  font-size: 1.3rem;
+  outline: none; /* remove o contorno azul padrão do navegador ao clicar no input */
+  transition: border 0.25s;
+}
+
+/* :focus é ativado quando o usuário clica ou navega pelo teclado até o input */
+.formulario-hero input[type="text"]:focus,
+.formulario-hero input[type="email"]:focus {
+  border-color: var(--cor-destaque);
+}
+
+.formulario-hero input[type="submit"] {
+  padding: 15px;
+  background-color: var(--cor-destaque);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: var(--borda-arredondada);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.25s, transform 0.15s;
+}
+
+.formulario-hero input[type="submit"]:hover {
+  background-color: var(--cor-destaque-escura);
+  transform: translateY(-2px); /* sobe o botão 2px ao passar o mouse, dando sensação de clique */
+}
+
+.hero-imagem {
+  flex: 0 1 600px;
+  min-width: 0;
+}
+
+.hero-imagem img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 40px rgba(136, 177, 82, 0.15)); /* sombra verde suave ao redor da imagem */
+}
+
+/* SEÇÃO — NÚMEROS / ESTATÍSTICAS */
+.estatisticas {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: clamp(60px, 7vw, 90px) 40px;
+  display: grid;
+  /* auto-fit + minmax: cria colunas automaticamente; cada uma tem no mínimo 180px e divide o espaço restante igualmente */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+  text-align: center;
+}
+
+.numero-destaque {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--cor-destaque);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.legenda-numero {
+  font-size: 1.3rem;
+  color: var(--cor-texto-suave);
+  letter-spacing: 0.03em;
+}
+
+/* SEÇÃO — (cards) */
+.secao-diferenciais {
+  background: var(--cor-fundo-cartao);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: clamp(60px, 7vw, 100px) 40px;
+}
+
+.diferenciais-interno {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+}
+
+.rotulo-secao {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+  margin-bottom: 12px;
+}
+
+.titulo-secao {
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.subtitulo-secao {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-size: 1.2rem;
+  max-width: 520px;
+  margin: 0 auto 52px;
+  line-height: 1.7;
+}
+
+.grade-cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.cartao {
+  background: var(--cor-fundo);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--borda-arredondada);
+  padding: 32px 28px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.cartao:hover {
+  border-color: var(--cor-destaque);
+  transform: translateY(-4px); /* sobe o cartão levemente ao passar o mouse */
+}
+
+.icone-cartao {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.cartao h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--cor-texto);
+}
+
+.cartao p {
+  font-size: 1.1rem;
+  color: var(--cor-texto-suave);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 100%;
+  text-align: left;
+}
+
+/* RODAPÉ */
+footer {
+  background-color: var(--cor-fundo-rodape);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: clamp(50px, 6vw, 80px) 40px 0;
+}
+
+.rodape-interno {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  display: grid;
+  /* 4 colunas: a primeira (marca) ocupa o dobro do espaço das outras três */
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rodape-marca .nome-marca {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.rodape-marca p {
+  font-size: 1.2rem;
+  color: var(--cor-texto-suave);
+  line-height: 1.7;
+  max-width: 280px;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.links-sociais {
+  display: flex;
+  gap: 12px;
+}
+
+.links-sociais a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: var(--cor-texto-suave);
+  font-size: 1.2rem;
+  transition: border-color 0.25s, color 0.25s;
+  text-decoration: none;
+  padding: 0;
+  background: transparent;
+}
+
+.links-sociais a:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+  background: transparent;
+}
+
+.coluna-rodape h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-texto);
+  margin-bottom: 20px;
+}
+
+.coluna-rodape ul {
+  list-style: none;
+}
+
+.coluna-rodape ul li {
+  margin-bottom: 10px;
+}
+
+.coluna-rodape ul li a {
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  font-size: 1.2rem;
+  padding: 0;
+  border-radius: 0;
+  transition: color 0.2s;
+  background: transparent !important;
+}
+
+.coluna-rodape ul li a:hover {
+  color: var(--cor-destaque);
+  background: transparent !important;
+}
+
+.rodape-base {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rodape-base p {
+  font-size: 1.2rem;
+  color: var(--cor-texto-suave);
+  margin: 0;
+  max-width: 100%;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.rodape-base a {
+  color: var(--cor-destaque);
+  font-size: 1.2rem;
+  text-decoration: none;
+  padding: 0;
+}
+
+/* RESPONSIVO — tablet */
+@media (max-width: 960px) {
+  .hero-imagem {
+    flex: 0 1 360px;
+  }
+
+  .rodape-interno {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rodape-marca {
+    grid-column: 1 / -1; /* ocupa todas as colunas da grade (do início ao fim) */
+  }
+}
+
+/* RESPONSIVO — mobile */
+@media (max-width: 640px) {
+  .cabecalho-interno {
+    padding: 0 20px;
+    height: 62px;
+  }
+
+  nav ul li a {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+  }
+
+  .secao-hero {
+    flex-direction: column;
+    padding: 48px 20px 52px;
+    gap: 40px;
+  }
+
+  .hero-imagem {
+    display: none;
+  }
+
+  .formulario-hero {
+    width: 100%;
+  }
+
+  .hero-texto p {
+    max-width: 100%;
+  }
+
+  .secao-diferenciais {
+    padding: 52px 20px;
+  }
+
+  .estatisticas {
+    padding: 52px 20px;
+  }
+
+  .rodape-interno {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 0 0 40px;
+  }
+
+  .rodape-marca {
+    grid-column: 1 / -1;
+  }
+
+  .rodape-base {
+    padding: 18px 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
